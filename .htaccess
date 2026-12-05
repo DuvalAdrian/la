@@ -1,0 +1,47 @@
+# LAEQ & Asociados · servidor Apache (cPanel). Generado por demo_fuente/construir.py.
+Options -Indexes
+DirectoryIndex index.html
+ErrorDocument 404 /404.html
+AddDefaultCharset utf-8
+AddType image/avif .avif
+AddType image/webp .webp
+AddType font/woff2 .woff2
+AddType video/mp4 .mp4
+# [w3] Modelo 3D del transformador (s3) y SVG (póster del SEIN): tipo correcto y comprimidos (DEFLATE, abajo)
+AddType model/gltf-binary .glb
+AddType image/svg+xml .svg
+
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  # Siempre https y sin www (el www todavía no tiene certificado: arreglarlo antes de quitar esta regla)
+  RewriteCond %{HTTPS} off
+  RewriteRule ^ https://laeqasociados.com%{REQUEST_URI} [L,R=301]
+  RewriteCond %{HTTP_HOST} ^www\. [NC]
+  RewriteRule ^ https://laeqasociados.com%{REQUEST_URI} [L,R=301]
+  # Los datos y el registro de consultas nunca se sirven
+  RewriteRule (^|/)\.(?!well-known) - [F]
+</IfModule>
+
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/css text/plain text/xml application/javascript text/javascript application/json application/xml image/svg+xml text/csv model/gltf-binary
+</IfModule>
+
+<IfModule mod_headers.c>
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  Header always set Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=()"
+  Header always set Cross-Origin-Opener-Policy "same-origin"
+  Header always set X-Frame-Options "DENY"
+  # Sin includeSubDomains hasta que www tenga certificado
+  Header always set Strict-Transport-Security "max-age=31536000"
+  Header always set Content-Security-Policy "default-src 'self'; script-src 'self' 'sha256-+L5w9g1JLlA7bkALv7wXaY2JR2fGRXyB04dSF/puxzE='; style-src 'self' 'sha256-7x4/xMO8q0hICjgXxuarOr02HW/KAJt9V4yjuVb/lmM=' 'sha256-PP+8DnUv0kP7YrZKYrVVOTIxEMlInhS6D/3I62R6u7o=' 'sha256-LnDNdrtYt2WIDwBgMjEEhNV0DyzuF8lY2cP0z/lbfSs=' 'sha256-M7wSVtSqNYv4udaiICbCp+nFb/MFns/H4/jlW9Jm/fw=' 'sha256-e7UYY4V7bXTJPiOakVWhTCUoxdQExJfPVjYj4b3VsrQ=' 'sha256-+KGGKCiWdLhfjkSG5s1fdFc8b3zPy1tqbA7z8Dx1vSs=' 'sha256-ixnpFZhH99LzSaaxoLWowCsYgrPV0LcVMYKDIQ+W21M=' 'sha256-vpFVU8wVb3Krowp59wdCKytgjPtZTAY02v5nB1/n86Y=' 'sha256-vrTdNlWMiGxTUs47HxK4df1U96wQVpJxsHpk905+zcU=' 'sha256-PgQjhTFA7UsNUy9hGuXWnu942aNCtaYu9iAIokrKg48=' 'sha256-QkJld4eV5ve0Ul9VXKH0hbn8V7OuoviBM5pWGpg73J4='; img-src 'self' data:; font-src 'self'; connect-src 'self'; form-action 'self'; frame-ancestors 'none'; base-uri 'none'; object-src 'none'; upgrade-insecure-requests"
+  <FilesMatch "\.(html|xml|txt)$">
+    Header set Cache-Control "no-cache"
+  </FilesMatch>
+  <FilesMatch "\.(js|woff2)$">
+    Header set Cache-Control "public, max-age=31536000, immutable"
+  </FilesMatch>
+  <FilesMatch "\.(avif|webp|jpg|png|svg|ico|csv|mp4|glb)$">
+    Header set Cache-Control "public, max-age=2592000"
+  </FilesMatch>
+</IfModule>
