@@ -1,0 +1,6 @@
+GSAP 3.15.1 (gsap.min.js, ScrollTrigger.min.js, SplitText.min.js, DrawSVGPlugin.min.js)
+Copyright 2026, GreenSock. All rights reserved.
+Licencia: «Standard 'no charge' license» de GSAP: https://gsap.com/standard-license
+Desde la versión 3.13, GSAP y todos sus complementos (SplitText, DrawSVG, MorphSVG…) son gratuitos, también para uso
+comercial, con las condiciones de esa licencia. Cada archivo .min.js conserva su cabecera de licencia.
+Origen: paquete npm «gsap» 3.15.1 (carpeta dist/), sin modificar.
