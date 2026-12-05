@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://laeqasociados.com/sitemap.xml
